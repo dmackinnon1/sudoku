@@ -136,6 +136,23 @@
       	refresh();
       }
 
+
+	   function resetMedium(){
+        prefresh();
+      	let triple = new Generator().medium();
+      	board = triple.board;
+      	solution = triple.solution;
+        difficulty = triple.difficulty; 
+      	board.name = boardName;
+	    new Stats(board).print();
+	    toggleSolution = false;
+      	updateSolutionButton();
+      	document.getElementById("overleaf-btn").style.display = "none";
+      	$("#difficultyDisplay").html(difficulty);
+      	
+      	refresh();
+      }
+
       function resetBoard() {
          board.reset();
          toggleSolution = false;
@@ -224,6 +241,7 @@
          </div>
          <div class="btn-group" role="group">
             <button type="button" onClick="resetSmall()" class="btn btn-secondary">New Small</button>
+			<button type="button" onClick="resetMedium()" class="btn btn-secondary">New Medium</button>
             <button type="button" onClick="resetLarge()"class="btn btn-secondary">New Regular</button>
          </div>
          <form>

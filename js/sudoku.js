@@ -45,6 +45,10 @@ class Generator {
         return this.validatedBoard(4, 4);
     }
 
+    medium() {
+        return this.validatedBoard(6, 6);
+    }
+    
     /*
      * Large boards are 9x9. Currently returns boards
      * with cells with valence 1-5.
@@ -52,6 +56,10 @@ class Generator {
     large() {
         //return this.validatedBoard(9, 6);
         return this.validatedBoard(9, 6);
+    }
+
+    medium(){
+        return this.validatedBoard(6, 6);
     }
 
     validatedBoard(size, openLevel) {
@@ -331,6 +339,26 @@ class Board {
                             block = this.blocks[7];
                         } else {
                             block = this.blocks[8];
+                        }
+                    }
+                } else if (this.n == 6){
+                    if (i < 2) {
+                        if (j < 3) {
+                            block = this.blocks[0];
+                        } else {
+                            block = this.blocks[3];
+                        }
+                    } else if (i < 4) {
+                        if (j < 3) {
+                            block = this.blocks[1];
+                        } else {
+                            block = this.blocks[4];
+                        }
+                    } else {
+                        if (j < 3) {
+                            block = this.blocks[2];
+                        } else {
+                            block = this.blocks[5];
                         }
                     }
                 }
@@ -615,6 +643,9 @@ class Board {
             if (this.n == 9 && (i == 2 || i == 5)) {
                 html += " class='tr-sudoku-border-bottom'";;
             }
+           if (this.n == 6 && (i == 2)) {
+                html += " class='tr-sudoku-border-bottom'";;
+            }
             html += ">";
             for (let j = 0; j < this.n; j++) {
                 //entry drawing and style (td)
@@ -624,6 +655,9 @@ class Board {
                     td_class += "td-sudoku-border-right "; 
                 }
                 if (this.n == 9 && (j == 2 || j == 5)) {
+                    td_class += "td-sudoku-border-right ";
+                }
+                 if (this.n == 6 && (j == 1 || j == 3)) {
                     td_class += "td-sudoku-border-right ";
                 }
                 td_class += "'";
