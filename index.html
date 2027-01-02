@@ -77,11 +77,15 @@
 	           .command("pagestyle","empty",true)
 	           .package("sudoku").env()
 	           .begin("document");
-            docEnv.env().begin("center").command("Huge","Sudoku", true);
-            docEnv.env().begin("sudoku").p(b.latexDisplay());
-            docEnv.command("pagebreak");
-            docEnv.env().begin("center").command("Large","Solution", true);
-            docEnv.env().begin("sudoku").p(b.solution().latexDisplay());
+            docEnv.env().begin("center").command("Huge","Sudoku", true)
+	           .end()
+	           .begin("sudoku").p(b.latexDisplay())
+	           .end()
+	           .command("pagebreak")
+	           .begin("center").command("Large","Solution", true)
+	           .end()
+	           .begin("sudoku").p(b.solution().latexDisplay())
+	           .end();
             return encodeURI(doc.build());
       }
       	
