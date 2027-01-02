@@ -14,8 +14,15 @@ class LaTeXEnv {
 	}
 	
 	begin(tag){
+		if (this.b !== null){
+			return this.env().begin(tag);
+		}
 		this.b = tag;
 		return this;
+	}
+
+	end(){
+		return this.parent;
 	}
 	
 	p(text){
@@ -26,6 +33,7 @@ class LaTeXEnv {
 	env(label){
 		let environ = new LaTeXEnv(label);
 		this.content.push(environ);
+		environ.parent = this;
 		return environ;
 	}
 

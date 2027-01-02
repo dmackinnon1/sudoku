@@ -54,10 +54,14 @@ let docEnv = doc.defaultPackages()
 	.command("pagestyle","empty",true)
 	.package("sudoku").env()
 	.begin("document");
-docEnv.env().begin("center").command("Huge","Today's Sudoku", true);
-docEnv.env().begin("center").command("Large",dayPretty, true);
-docEnv.env().begin("sudoku").p(p.board.latexDisplay());
-docEnv.env().begin("center").p(p.difficulty);
+docEnv.env().begin("center").command("Huge","Today's Sudoku", true)
+	.end()
+	.begin("center").command("Large",dayPretty, true)
+	.end()
+	.begin("sudoku").p(p.board.latexDisplay())
+	.end()
+	.begin("center").p(p.difficulty)
+	.end();
 //write out the puzzle file
 let dailyPuzzleFile = dailyFilePrefix + dayString + '_puzzle.tex';
 fs.writeFile(dailyPuzzleFile, doc.build(), function(err) {
@@ -74,9 +78,12 @@ docEnv = doc.defaultPackages()
 	.command("pagestyle","empty",true)
 	.package("sudoku").env()
 	.begin("document");
-docEnv.env().begin("center").command("Huge","Sudoku Solution", true);
-docEnv.env().begin("center").command("Large",dayPretty, true);
-docEnv.env().begin("sudoku").p(p.solution.latexDisplay());
+docEnv.env().begin("center").command("Huge","Sudoku Solution", true)
+	.end()
+	.begin("center").command("Large",dayPretty, true)
+	.end()
+	.begin("sudoku").p(p.solution.latexDisplay())
+	.end();
 //write out the solution file
 let dailyAnswerFile = dailyFilePrefix + dayString + '_answer.tex';
 fs.writeFile(dailyAnswerFile, doc.build(), function(err) {
