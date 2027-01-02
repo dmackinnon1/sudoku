@@ -62,6 +62,11 @@ class Generator {
         return this.validatedBoard(6, 6);
     }
 
+    sizeEight(){
+         return this.validatedBoard(8, 6);
+    }
+
+    
     validatedBoard(size, openLevel) {
         let b = this.baseBoard(size);  
         let bsolution = boardCopy(b);
@@ -361,6 +366,32 @@ class Board {
                             block = this.blocks[5];
                         }
                     }
+                } else if (this.n == 8){
+                     if (i < 2) {
+                        if (j < 4) {
+                            block = this.blocks[0];
+                        } else {
+                            block = this.blocks[4];
+                        }
+                    } else if (i < 4) {
+                        if (j < 4) {
+                            block = this.blocks[1];
+                        } else {
+                            block = this.blocks[5];
+                        }
+                    } else if (i< 6){
+                        if (j < 4) {
+                            block = this.blocks[2];
+                        } else {
+                            block = this.blocks[6];
+                        }
+                    } else {
+                        if (j < 4) {
+                            block = this.blocks[3];
+                        } else {
+                            block = this.blocks[7];
+                        } 
+                    }
                 }
                 let cell = new Cell(column, row, block, 0, this);
                 col.push(cell);
@@ -643,7 +674,10 @@ class Board {
             if (this.n == 9 && (i == 2 || i == 5)) {
                 html += " class='tr-sudoku-border-bottom'";;
             }
-           if (this.n == 6 && (i == 2)) {
+            if (this.n == 6 && (i == 2)) {
+                html += " class='tr-sudoku-border-bottom'";;
+            }
+            if (this.n == 8 && (i == 3)) {
                 html += " class='tr-sudoku-border-bottom'";;
             }
             html += ">";
@@ -658,6 +692,9 @@ class Board {
                     td_class += "td-sudoku-border-right ";
                 }
                  if (this.n == 6 && (j == 1 || j == 3)) {
+                    td_class += "td-sudoku-border-right ";
+                }
+                if (this.n == 8 && (j == 1 || j == 3 ||j==5)) {
                     td_class += "td-sudoku-border-right ";
                 }
                 td_class += "'";
@@ -888,7 +925,7 @@ class StagedSolver {
 
     difficultyRating(){
         if (this.board.n == 4) return "easy";
-        else if (this.board.allCells().filter(x => x.editable).length < 40){
+        else if (this.board.allCells().filter(x => x.editable).length < (this.board.n**2)/2){
             return "easy";
         } else if (Object.keys(this.counts).length == 2){
             return "medium";

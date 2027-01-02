@@ -137,6 +137,22 @@
       }
 
 
+	   function resetSizeEight(){
+        prefresh();
+      	let triple = new Generator().sizeEight();
+      	board = triple.board;
+      	solution = triple.solution;
+        difficulty = triple.difficulty; 
+      	board.name = boardName;
+	    new Stats(board).print();
+	    toggleSolution = false;
+      	updateSolutionButton();
+      	document.getElementById("overleaf-btn").style.display = "none";
+      	$("#difficultyDisplay").html(difficulty);
+      	
+      	refresh();
+      }
+
 	   function resetMedium(){
         prefresh();
       	let triple = new Generator().medium();
@@ -221,8 +237,9 @@
                complete a grid of numbers by placing digits 
                in available cells so that each
                digit appears only once in each row, column, and
-               boxed area. In small Sudoku, the digits 1-4 are used to fill a 4x4 grid,
-               and in regular Sudoku the digits 1-9 are used to fill a 9x9 grid.  
+               boxed area. These Sudoku puzzles are provided in the regular 9x9 size (filled with numbers 1-9), 
+			   but also in 4x4 (numbers 1-4), 6x6 (numbers 1-6), and 8x8 (numbers 1-8) sized grids. 	
+ 
             <p>
             <p>On this page, blank white cells are available - your goal is to fill in each blank 
             with a valid digit. The grey cells are the fixed initial values of
@@ -234,15 +251,16 @@
                values are highlighted in <strong>red</strong>. Note that the hints are updated based on the
                fixed values and the values that you have entered, not on the actual solution.                
             </p>
-            <p>You can download a printable version of the regular size puzzles by clicking on the 
+            <p>You can download a printable version of the regular 9x9 size puzzles by clicking on the 
             <strong>Open in Overleaf</strong> button. This will open the puzzle as a LaTeX file that
             can be downloaded as a PDF. 
             </p>
          </div>
          <div class="btn-group" role="group">
-            <button type="button" onClick="resetSmall()" class="btn btn-secondary">New Small</button>
-			<button type="button" onClick="resetMedium()" class="btn btn-secondary">New Medium</button>
-            <button type="button" onClick="resetLarge()"class="btn btn-secondary">New Regular</button>
+            <button type="button" onClick="resetSmall()" class="btn btn-secondary">New 4</button>
+			<button type="button" onClick="resetMedium()" class="btn btn-secondary">New 6</button>
+			<button type="button" onClick="resetSizeEight()" class="btn btn-secondary">New 8</button> 
+            <button type="button" onClick="resetLarge()"class="btn btn-secondary">New 9</button>
          </div>
          <form>
             <div class="checkbox">
